@@ -1,0 +1,70 @@
+% admin-api
+
+# Describe service by ID
+avn-admin-local service describe <service_id>
+
+# Describe service by ID - JSON
+avn-admin-local service show <service_id> --json
+
+# Service show details by service_id
+avn-admin-local service show <service_id>
+
+# Service show details by project and service_name
+avn-admin-local service show <project_and_service_name> --json 2>&1 | head -100
+
+# Show node actions
+avn-admin-local --json service node-actions list <service_id>
+
+# Kafka - Get Node partition distribution
+avn-admin-local kafka partition distribution <service_id>
+
+# Kafka - Show Leader balance
+avn-admin-local kafka leader balance show <service_id>
+
+# List Organizaiton Services
+avn-admin-local organization service list <organization_id>
+
+# Service Metrics
+avn-admin-local service metrics show <service_id>
+
+# Get cluster leader
+avn-admin-local kafka kraft status <service_id>
+
+# Service Node list
+avn-admin-local service nodes list <service_id>
+
+# Node monitor
+avn-admin-local service node-monitor <service_id>
+
+# Service integration
+avn-admin-local service integrations list <service_id>
+
+# Get service event log
+avn-admin-local service event-log list <service_id> --json
+
+# Kafka Consumer Group
+avn-admin-local kafka consumer-groups list <service_id>
+
+# Find Customer by Name
+avn-admin-local customers search --name <customer_name> --json
+
+# List projects per org
+avn-admin-local organization project list <org_id> --json
+
+# List services in a project
+avn-admin-local project services list <project_name> --json
+
+# List Kafka plans for a region
+avn service plans -t kafka --cloud aws-eu-west-2 --monthly
+
+# List Kafka plans per cloud
+avn service plans -t kafka --cloud <cloud_region>
+
+# Project acl (service)
+avn-admin-local project acl show <project_name>
+
+# Update project level acl to 500
+avn-admin-local project acl update <project_name> service_users:=*500
+
+# Clickhouse cluster status
+avn-admin-local clickhouse cluster-status <service_id> --json

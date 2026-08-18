@@ -3,3 +3,24 @@
 # Get service AZs
 avn service get <service_name> --project <project_name> --json \
   | jq '.node_states[] | {name, availability_zone, role, state}'
+
+# List all available services on Aiven
+avn service types
+
+# Power off your service and list services
+avn service update <service_name> --power-off && avn service list
+
+# List all available credits in your project
+avn credits list
+
+# List all vpcs
+avn vpc list
+
+# Find the Organization ID of your user
+avn organization list
+
+# Retrieve plan names a Apache Kafka Inkless in your environment
+avn inkless offering list --organization-id <organization_id> --project <project_name>
+
+# Get kafka montly plans cost for a region
+avn service plans -t kafka --cloud aws-eu-west-2 --monthly

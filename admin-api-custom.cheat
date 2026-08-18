@@ -1,0 +1,12 @@
+% admin-api-tailored
+
+# Get service node details (high level)
+avn-admin-local --json service nodes list <service_id> \
+  | jq -r '["NODE","CONTAINER","CLOUD","AZ","INSTANCE","IP"],
+           (.[] | [.node_id, .container_name, .cloud_name, .availability_zone, .cloud_instance_id, .ip_address])
+           | @tsv' | column -t
+
+# Get Kafka plans cost for region (curated)
+avn service plans -t kafka --cloud aws-eu-west-2 --json \
+  | jq '(.. | objects | select(.service_plan? and (.service_plan|test("inkless"))))
+        | {plan:.service_plan, nodes:.node_count, euw2:.regions["aws-eu-west-2"]}'
