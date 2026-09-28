@@ -1,0 +1,11 @@
+% avn-cli-advanced
+
+# List inkless offering across cloud providers
+avn inkless offering list --organization-id <organization_id> --project <project_name> --json \
+  | jq '[.[] | {
+      offering_name,
+      compute_tier,
+      max_ingress_mbps,
+      max_egress_mbps,
+      clouds: (.available_clouds | map(split("-")[0]) | unique)
+    }]'

@@ -21,6 +21,12 @@ avn-admin-local kafka partition distribution <service_id>
 # Kafka - Show Leader balance
 avn-admin-local kafka leader balance show <service_id>
 
+# Kafka - ACL list
+avn-admin-local kafka acl list <service_id> --json
+
+# Kafka - ACL list
+avn-admin-local kafka acl list-all <service_id> --json
+
 # List Organizaiton Services
 avn-admin-local organization service list <organization_id>
 
@@ -68,3 +74,36 @@ avn-admin-local project acl update <project_name> service_users:=*500
 
 # Clickhouse cluster status
 avn-admin-local clickhouse cluster-status <service_id> --json
+
+# OpenSearch service health
+avn-admin-local opensearch health <service_id>
+
+# OpenSearch per shard placement
+avn-admin-local opensearch shards list <service_id>
+
+# OpenSearch index list
+avn-admin-local opensearch index list <service_id>
+
+# Service state
+avn-admin-local service service-state show <service_id> --json
+
+# Service pending maintenance
+avn-admin-local service pending-maintenance show <service_id> --json
+
+# List service integrations
+avn-admin-local service integrations list <service_id_or_name> --json
+
+# Set project node quota
+avn-admin-local project node-quota set <project_name> <new_limit> --internal-reason "<reason>"
+
+# Update DataHub ACL - connectors (1)
+avn-admin-local project acl update <project_name> 'project:datahub_connectors' --internal-reason '<reason>' --ignore-validation
+
+# Update DataHub ACL - service integrations (2)
+avn-admin-local project acl update <project_name> 'service_integrations:*_datahub_metadata_ingestion' --internal-reason 'DataHub demo' --ignore-validation
+
+# Update DataHub ACL - service integrations (any) (3)
+avn-admin-local project acl update <project_name> 'service_integrations:datahub_*_any' --internal-reason '<reason>' --ignore-validation
+
+# Service Node details
+avn-admin-local node show <service_id> --json

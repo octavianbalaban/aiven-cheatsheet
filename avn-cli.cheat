@@ -24,3 +24,9 @@ avn inkless offering list --organization-id <organization_id> --project <project
 
 # Get kafka montly plans cost for a region
 avn service plans -t kafka --cloud aws-eu-west-2 --monthly
+
+# Get any service plans
+avn service plans --project <project_name> --service-type <aiven_service_type> --cloud <cloud_region>
+
+# List all Aiven service type
+avn service types
