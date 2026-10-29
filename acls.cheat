@@ -1,0 +1,12 @@
+% admin-api-acls
+
+# List project ACLs
+avn-admin-local project acl show <project_name>
+
+# ACL to enable custom cloud for a project
+avn-admin-local project acl update <project_name> 'cloud:<custom_cloud_name>' \
+  --internal-reason '<internal_reason>'
+
+# ACL
+avn-admin-local project node-quota set <project_name> <node_count> \
+  --internal-reason '<internal_reason>'

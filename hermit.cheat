@@ -1,0 +1,52 @@
+% hermit
+
+# Check host is compatible with hermit (GPG/SSH agent, podman, etc.)
+hermit health-check
+
+# Start the podman machine VM
+hermit start-vm
+
+# Stop the podman machine VM
+hermit stop-vm
+
+# Stop and remove all variant containers and images for FEDORA_VERSION
+hermit clean
+
+# Show hermit usage, variants, and host tasks
+hermit -h
+
+# Build image, create dev container (mounts aiven-core via DEV_VOLUME), and SSH in
+hermit dev up
+
+# SSH into the running dev container
+hermit dev ssh
+
+# Stop the dev container (keeps it, doesn't delete it)
+hermit dev down
+
+# Stop and delete the dev container
+hermit dev delete
+
+# List all tasks available for the dev variant
+hermit dev
+
+# Build image, create prod (operator) container, and SSH in
+hermit prod up
+
+# SSH into the running prod container
+hermit prod ssh
+
+# Stop the prod container (keeps it, doesn't delete it)
+hermit prod down
+
+# Stop and delete the prod container
+hermit prod delete
+
+# List all tasks available for the prod variant
+hermit prod
+
+# Re-run the hermit shell shim installer (picks up new variants/completions)
+./scripts/install_hermit.sh
+
+# Run the host compatibility check script directly
+./scripts/host_check.sh

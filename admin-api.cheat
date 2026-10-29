@@ -27,6 +27,21 @@ avn-admin-local kafka acl list <service_id> --json
 # Kafka - ACL list
 avn-admin-local kafka acl list-all <service_id> --json
 
+# Kafka - Busiest topic
+avn-admin-local kafka busiest-topics <service_id> --limit 12 --json
+
+# Kafka topic offsets
+avn-admin-local kafka offsets list <service_id> --json
+
+# Kafka user config (to see replication_policy_class like DefaultReplicationPolicy)
+avn-admin-local service user-config show <service_id> --json
+
+# Mirror Maker (mm2) replication lag view
+avn-admin-local kafka mirrormaker replication-flows summary <mm_service_id> --json
+
+# Service config
+avn-admin-local service config show <service_id> --json
+
 # List Organizaiton Services
 avn-admin-local organization service list <organization_id>
 
@@ -81,6 +96,9 @@ avn-admin-local opensearch health <service_id>
 # OpenSearch per shard placement
 avn-admin-local opensearch shards list <service_id>
 
+# Opensearch shards describe
+avn-admin-local opensearch shards describe <service_id>
+
 # OpenSearch index list
 avn-admin-local opensearch index list <service_id>
 
@@ -107,3 +125,6 @@ avn-admin-local project acl update <project_name> 'service_integrations:datahub_
 
 # Service Node details
 avn-admin-local node show <service_id> --json
+
+# Sabotage service node
+avn-admin-local node sabotage iptables <node_id> --project-id <project_id> --service-id <service_id>

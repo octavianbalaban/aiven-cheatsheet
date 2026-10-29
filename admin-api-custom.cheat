@@ -10,3 +10,11 @@ avn-admin-local --json service nodes list <service_id> \
 avn service plans -t kafka --cloud aws-eu-west-2 --json \
   | jq '(.. | objects | select(.service_plan? and (.service_plan|test("inkless"))))
         | {plan:.service_plan, nodes:.node_count, euw2:.regions["aws-eu-west-2"]}'
+
+# Get Node IP addresses for a service
+avn-admin-local service nodes list <service_id> --json \
+  | jq -r '["NODE_ID","CONTAINER_NAME","PRIVATE_IP","STATE"],
+           (.[] | [(.node_id|tostring), .container_name,
+                   (.private_ip_address // "-"), .state])
+           | @tsv' \
+  | column -t
